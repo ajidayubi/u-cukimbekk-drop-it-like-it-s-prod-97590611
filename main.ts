@@ -37,6 +37,12 @@ if (LINE.trim().length === 0) {
 if (LINE !== LINE.trim()) {
   fail("line must not have leading or trailing whitespace");
 }
+// No control characters: the gate reads the file as plain UTF-8
+// text, and a stray control byte would make the line unreadable
+// to the judge even though the length check passed.
+if (/[\u0000-\u001F\u007F]/.test(LINE)) {
+  fail("line must not contain control characters");
+}
 // Tight wording: no doubled spaces, so the line lands in one clean
 // breath with no slack for the judge to trip over.
 if (LINE.includes("  ")) {
